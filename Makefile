@@ -6,16 +6,17 @@ GO_VERSION ?= $(shell go version | awk '{print $$3}')
 .PHONY: build
 build:
 	go build -ldflags="\
-		-X 'git.kundeng.us/phoenix/catapult/version.Version=$(VERSION)' \
-		-X 'git.kundeng.us/phoenix/catapult/version.BuildTime=$(BUILD_TIME)' \
-		-X 'git.kundeng.us/phoenix/catapult/version.Commit=$(COMMIT)' \
-		-X 'git.kundeng.us/phoenix/catapult/version.GoVersion=$(GO_VERSION)'" \
-		-o catapult main.go
+		-X 'git.kundeng.us/phoenix/catapult/internal/version.Version=$(VERSION)' \
+		-X 'git.kundeng.us/phoenix/catapult/internal/version.BuildTime=$(BUILD_TIME)' \
+		-X 'git.kundeng.us/phoenix/catapult/internal/version.Commit=$(COMMIT)' \
+		-X 'git.kundeng.us/phoenix/catapult/internal/version.GoVersion=$(GO_VERSION)'" \
+		-o catapult cmd/catapult/main.go
 
 .PHONY: install
 install:
 	go install -ldflags="\
-		-X 'git.kundeng.us/phoenix/catapult/version.Version=$(VERSION)' \
-		-X 'git.kundeng.us/phoenix/catapult/version.BuildTime=$(BUILD_TIME)' \
-		-X 'git.kundeng.us/phoenix/catapult/version.Commit=$(COMMIT)' \
-		-X 'git.kundeng.us/phoenix/catapult/version.GoVersion=$(GO_VERSION)'"
+		-X 'git.kundeng.us/phoenix/catapult/internal/version.Version=$(VERSION)' \
+		-X 'git.kundeng.us/phoenix/catapult/internal/version.BuildTime=$(BUILD_TIME)' \
+		-X 'git.kundeng.us/phoenix/catapult/internal/version.Commit=$(COMMIT)' \
+		-X 'git.kundeng.us/phoenix/catapult/internal/version.GoVersion=$(GO_VERSION)'"
+		-o catapult cmd/catapult/main.go

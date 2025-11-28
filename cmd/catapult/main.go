@@ -6,12 +6,13 @@ import (
 	"os/signal"
 	"syscall"
 
+	"git.kundeng.us/phoenix/catapult/internal/app"
 	"git.kundeng.us/phoenix/catapult/internal/config"
 	"git.kundeng.us/phoenix/catapult/internal/version"
 )
 
 func main() {
-	fmt.Println(config.App_Name)
+	fmt.Println(app.App_Name)
 
 	versionFlag := config.CheckVersionFlag()
 	if *versionFlag {
@@ -19,8 +20,13 @@ func main() {
 		return
 	}
 
-	service := config.NewService()
+	myApp, err := app.Load()
+	if err != nil {
+		fmt.Println("Error loading app: %w", err)
+		return
+	}
 
+	service := config.NewService(myApp)
 	sigChan := make(chan os.Signal, 1)
 	signal.Notify(sigChan, syscall.SIGINT, syscall.SIGTERM)
 

@@ -1,1 +1,5 @@
 catapult
+/vendor
+
+.env
+.env.local

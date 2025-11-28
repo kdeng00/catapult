@@ -1,4 +1,4 @@
-package config
+package core
 
 import (
 	"context"
@@ -10,7 +10,7 @@ import (
 	"git.kundeng.us/phoenix/textsender-models/tx0/token"
 
 	"git.kundeng.us/phoenix/catapult/internal/app"
-	"git.kundeng.us/phoenix/catapult/internal/auth"
+	"git.kundeng.us/phoenix/catapult/internal/service"
 )
 
 type Service struct {
@@ -55,12 +55,23 @@ func (s *Service) worker1() {
 			// Do some work
 			log.Println("Worker 1: Processing...")
 			if s.token == nil {
-				catapultAuth := auth.Auth{Application: s.App}
+				catapultAuth := service.Auth{Application: s.App}
 				if token, err := catapultAuth.GetToken(); err != nil {
 					fmt.Println("Error:", err)
 				} else {
 					fmt.Println("Access token:", token.AccessToken)
 					s.token = token
+				}
+			}
+
+			queue := service.Queue{Application: s.App, Token: s.token}
+			if item, exists, err := queue.GetQueue(); err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				if *exists {
+					fmt.Println("Id:", item.Id)
+				} else {
+					fmt.Println("Empty queue")
 				}
 			}
 		}

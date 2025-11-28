@@ -1,4 +1,4 @@
-package auth
+package service
 
 import (
 	"bytes"
@@ -20,7 +20,7 @@ type service struct {
 	Passphrase string `json:"passphrase"`
 }
 
-type response struct {
+type tokenResponse struct {
 	Message string         `json:"message"`
 	Data    []*token.Login `json:"data"`
 }
@@ -45,7 +45,7 @@ func (a *Auth) GetToken() (*token.Login, error) {
 	}
 	defer resp.Body.Close()
 
-	var r response
+	var r tokenResponse
 	err = json.NewDecoder(resp.Body).Decode(&r)
 	if err != nil {
 		return nil, err

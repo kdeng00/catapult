@@ -8,6 +8,7 @@ import (
 
 	"git.kundeng.us/phoenix/catapult/internal/app"
 	"git.kundeng.us/phoenix/catapult/internal/config"
+	"git.kundeng.us/phoenix/catapult/internal/service/core"
 	"git.kundeng.us/phoenix/catapult/internal/version"
 )
 
@@ -26,7 +27,7 @@ func main() {
 		return
 	}
 
-	service := config.NewService(myApp)
+	service := core.NewService(myApp)
 	sigChan := make(chan os.Signal, 1)
 	signal.Notify(sigChan, syscall.SIGINT, syscall.SIGTERM)
 

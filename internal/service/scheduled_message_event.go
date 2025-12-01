@@ -6,13 +6,12 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/google/uuid"
 	"git.kundeng.us/phoenix/textsender-models/tx0/message/scheduling"
 	"git.kundeng.us/phoenix/textsender-models/tx0/token"
+	"github.com/google/uuid"
 
 	"git.kundeng.us/phoenix/catapult/internal/app"
 )
-
 
 type ScheduledMessageEvent struct {
 	Application *app.App
@@ -20,8 +19,8 @@ type ScheduledMessageEvent struct {
 }
 
 type getScheduledMessageEventResponse struct {
-	Message string `json:"message"`
-	Data []*scheduling.ScheduledMessageEvent `json:"data"`
+	Message string                              `json:"message"`
+	Data    []*scheduling.ScheduledMessageEvent `json:"data"`
 }
 
 func (s *ScheduledMessageEvent) GetEvents(scheduledMessageId uuid.UUID) ([]*scheduling.ScheduledMessageEvent, error) {

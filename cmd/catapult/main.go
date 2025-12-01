@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"os"
 	"os/signal"
 	"syscall"
@@ -13,7 +14,7 @@ import (
 )
 
 func main() {
-	fmt.Println(app.App_Name)
+	log.Println(app.App_Name)
 
 	versionFlag := config.CheckVersionFlag()
 	if *versionFlag {
@@ -23,7 +24,7 @@ func main() {
 
 	myApp, err := app.Load()
 	if err != nil {
-		fmt.Println("Error loading app: %w", err)
+		log.Println("Error loading app: %w", err)
 		return
 	}
 

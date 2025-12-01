@@ -3,8 +3,8 @@ module git.kundeng.us/phoenix/catapult
 go 1.25.4
 
 require (
-	git.kundeng.us/phoenix/swoosh v0.0.5
-	git.kundeng.us/phoenix/textsender-models v0.0.10
+	git.kundeng.us/phoenix/swoosh v0.0.6
+	git.kundeng.us/phoenix/textsender-models v0.0.11
 	github.com/google/uuid v1.6.0
 	github.com/joho/godotenv v1.5.1
 )

@@ -16,7 +16,7 @@ type App struct {
 	AuthUrl           string
 	ServiceUsername   string
 	ServicePassphrase string
-	TwilioConfig *config.TwiloConfig
+	TwilioConfig      *config.TwiloConfig
 }
 
 func Load() (*App, error) {

@@ -19,15 +19,15 @@ type Contact struct {
 }
 
 type getContactResponse struct {
-	Message string `json:"message"`
-	Data []*contact.Contact `json:"data"`
+	Message string             `json:"message"`
+	Data    []*contact.Contact `json:"data"`
 }
 
 func (c *Contact) GetContact(id uuid.UUID) (*contact.Contact, error) {
 	params := url.Values{}
 	params.Add("id", id.String())
 	pm := params.Encode()
-	fullUrl := fmt.Sprintf("%s/api/v1/contact?%s", c.Application.ApiUrl, pm) 
+	fullUrl := fmt.Sprintf("%s/api/v1/contact?%s", c.Application.ApiUrl, pm)
 	fmt.Println("Url:", fullUrl)
 	req, err := http.NewRequest("GET", fullUrl, nil)
 	if err != nil {

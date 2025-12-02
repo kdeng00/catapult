@@ -1,0 +1,6 @@
+vendor/
+
+.git/
+.gitea/
+
+.env

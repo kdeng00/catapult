@@ -3,3 +3,4 @@ catapult
 
 .env
 .env.local
+.env.docker

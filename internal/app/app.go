@@ -16,7 +16,7 @@ type App struct {
 	AuthUrl           string
 	ServiceUsername   string
 	ServicePassphrase string
-	TwilioConfig      *config.TwiloConfig
+	TwilioConfig      *config.TwilioConfig
 }
 
 func Load() (*App, error) {
@@ -56,7 +56,7 @@ func Load() (*App, error) {
 	}
 }
 
-func loadTwilioConfig() (*config.TwiloConfig, error) {
+func loadTwilioConfig() (*config.TwilioConfig, error) {
 	authSid := os.Getenv("TWILIO_AUTH_SID")
 	serviceSid := os.Getenv("TWILIO_SERVICE_SID")
 	authToken := os.Getenv("TWILIO_AUTH_TOKEN")
@@ -71,7 +71,7 @@ func loadTwilioConfig() (*config.TwiloConfig, error) {
 	} else if len(phoneNumber) == 0 {
 		return nil, fmt.Errorf("Twilio config phone number not provided")
 	} else {
-		cfg := config.TwiloConfig{}
+		cfg := config.TwilioConfig{}
 		cfg.AccountSID = authSid
 		cfg.AuthToken = authToken
 		cfg.ServiceSID = serviceSid

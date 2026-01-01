@@ -2,7 +2,6 @@ package core
 
 import (
 	"context"
-	"encoding/json"
 	"log"
 	"sync"
 	"time"
@@ -99,42 +98,23 @@ func (s *Service) worker1() {
 								if msg, err := scheduler.GetMessage(event.MessageId); err != nil {
 									log.Println("Error getting message:", err)
 								} else {
-									if c, err := scheduler.GetContact(event.RecipientId); err != nil {
+									if c, err := scheduler.GetContact(event.ContactId); err != nil {
 										log.Println("Error getting contact:", err)
 									} else {
 										log.Println("Message Id:", msg.Id)
 										log.Println("Contact Id:", c.Id)
-										if res, sent, err := scheduler.ScheduleMessage(*item, *event, *c, *msg); err != nil {
+										if res, resRaw, sent, err := scheduler.ScheduleMessage(*item, *event, *c, *msg); err != nil {
 											log.Println("Failure with scheduling the message:", err)
 										} else {
 											if res != nil {
-												bytes, err := json.Marshal(res)
-												if err != nil {
-													log.Println("Error parsing result:", err)
+												if eventResponse, err := scheduler.RecordEventResponse(event, item.UserId, resRaw, sent); err != nil {
+													log.Println("Failure recording event response:", err)
 												} else {
-													jsonValue := string(bytes)
-													log.Println("Result:", jsonValue)
-
-													if eventResponse, err := scheduler.RecordEventResponse(event, item.UserId, bytes, sent); err != nil {
-														log.Println("Failure recording event response:", err)
+													if len(eventResponse) == 0 {
+														log.Println("No event responses")
 													} else {
-														if len(eventResponse) == 0 {
-															log.Println("No event responses")
-														} else {
-															eventResponse := eventResponse[0]
-															log.Println("Event response saved. Id:", eventResponse.Id)
-															sameJsonValue := string(eventResponse.Response)
-
-															if jsonValue == sameJsonValue {
-																log.Println("Matches")
-															} else if len(jsonValue) == len(sameJsonValue) {
-																log.Println("Same size")
-																log.Println(jsonValue)
-																log.Println(sameJsonValue)
-															} else {
-																log.Println("Not the same")
-															}
-														}
+														eventResponse := eventResponse[0]
+														log.Println("Event response saved. Id:", eventResponse.Id)
 													}
 												}
 											} else {

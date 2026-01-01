@@ -5,7 +5,7 @@ import (
 	"os"
 	"path"
 
-	"git.kundeng.us/phoenix/textsender-models/tx0/config"
+	auxcfg "git.kundeng.us/phoenix/textsender-models/tx0/config/auxiliary"
 	"github.com/joho/godotenv"
 )
 
@@ -16,7 +16,7 @@ type App struct {
 	AuthUrl           string
 	ServiceUsername   string
 	ServicePassphrase string
-	TwilioConfig      *config.TwilioConfig
+	TwilioConfig      *auxcfg.TwilioConfig
 }
 
 func Load() (*App, error) {
@@ -56,7 +56,7 @@ func Load() (*App, error) {
 	}
 }
 
-func loadTwilioConfig() (*config.TwilioConfig, error) {
+func loadTwilioConfig() (*auxcfg.TwilioConfig, error) {
 	authSid := os.Getenv("TWILIO_AUTH_SID")
 	serviceSid := os.Getenv("TWILIO_SERVICE_SID")
 	authToken := os.Getenv("TWILIO_AUTH_TOKEN")
@@ -71,7 +71,7 @@ func loadTwilioConfig() (*config.TwilioConfig, error) {
 	} else if len(phoneNumber) == 0 {
 		return nil, fmt.Errorf("Twilio config phone number not provided")
 	} else {
-		cfg := config.TwilioConfig{}
+		cfg := auxcfg.TwilioConfig{}
 		cfg.AccountSID = authSid
 		cfg.AuthToken = authToken
 		cfg.ServiceSID = serviceSid

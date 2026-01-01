@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"git.kundeng.us/phoenix/textsender-models/tx0/message"
+	"git.kundeng.us/phoenix/textsender-models/tx0/message/event"
 	"git.kundeng.us/phoenix/textsender-models/tx0/token"
 
 	"git.kundeng.us/phoenix/catapult/internal/app"
@@ -18,11 +18,11 @@ type MessageEventResponse struct {
 }
 
 type recordMessageEventResponse struct {
-	Message string                          `json:"message"`
-	Data    []*message.MessageEventResponse `json:"data"`
+	Message string                        `json:"message"`
+	Data    []*event.MessageEventResponse `json:"data"`
 }
 
-func (m *MessageEventResponse) RecordEventResponse(mer *message.MessageEventResponse) ([]*message.MessageEventResponse, error) {
+func (m *MessageEventResponse) RecordEventResponse(mer *event.MessageEventResponse) ([]*event.MessageEventResponse, error) {
 	fullUrl := fmt.Sprintf("%s/api/v1/schedule/message/event/response/record", m.Application.ApiUrl)
 	jsonData, err := json.Marshal(mer)
 	if err != nil {

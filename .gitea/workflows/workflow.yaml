@@ -36,6 +36,8 @@ jobs:
         cat > ~/.gitconfig << "EOF"
         [url "ssh://git@${{ secrets.GIT_HOST_ROOT }}"]
           insteadOf = https://${{ secrets.GIT_HOST_ROOT }}
+        [url "ssh://git@${{ secrets.GIT_HOST_ROOT }}"]
+          insteadOf = http://${{ secrets.GIT_HOST_ROOT }}
         EOF
 
         make build

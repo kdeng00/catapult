@@ -1,6 +1,8 @@
-vendor/
+target/
 
 .git/
-.gitea/
 
-.env
+.gitea/
+.github/
+
+*.DS_Store

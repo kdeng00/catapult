@@ -1,6 +1,4 @@
-catapult
-/vendor
-
+/target
 .env
-.env.local
 .env.docker
+.env.local

@@ -1,11 +1,11 @@
 version: '3.8' # Use a recent version
 
 services:
-  catapult_service:
-    build: # Tells docker-compose to build the Dockerfile in the current directory
+  songparser:
+    build:
       context: .
       ssh: ["default"]  # Uses host's SSH agent
-    container_name: catapult # Optional: Give the container a specific name
+    container_name: catapult
     env_file:
       - .env
     restart: unless-stopped # Optional: Restart policy

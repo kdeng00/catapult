@@ -4,8 +4,8 @@ services:
   songparser:
     build:
       context: .
-      ssh: ["default"]  # Uses host's SSH agent
+      ssh: ["default"]
     container_name: catapult
     env_file:
       - .env
-    restart: unless-stopped # Optional: Restart policy
+    restart: unless-stopped

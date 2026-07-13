@@ -9,11 +9,11 @@ pub struct App {
     pub auth_url: String,
     pub service_username: String,
     pub service_passphrase: String,
-    pub twilio_config: textsender_models::config::auxiliary::TwilioConfig,
+    pub twilio_config: schedtxt_models::config::auxiliary::TwilioConfig,
 }
 
 pub fn load_app() -> Result<App, std::io::Error> {
-    use textsender_models::envy;
+    use schedtxt_models::envy;
     let auth_url_env = envy::environment::get_env("AUTH_URL");
     let api_url_env = envy::environment::get_env("API_URL");
     let service_username_env = envy::environment::get_env("SERVICE_USERNAME");
@@ -41,7 +41,7 @@ pub fn load_app() -> Result<App, std::io::Error> {
         let api_url: String = api_url_env.value;
         let service_username: String = service_username_env.value;
         let service_passphrase: String = service_passphrase_env.value;
-        match textsender_models::config::auxiliary::load_config() {
+        match schedtxt_models::config::auxiliary::load_config() {
             Ok(twilio_config) => Ok(App {
                 api_url,
                 auth_url,

@@ -1,13 +1,13 @@
 pub struct ScheduledMessage {
     pub app: std::sync::Arc<crate::app::App>,
-    pub token: std::sync::Arc<textsender_models::token::LoginResult>,
+    pub token: std::sync::Arc<schedtxt_models::token::LoginResult>,
 }
 
 impl ScheduledMessage {
     pub async fn get(
         &self,
         scheduled_message_id: &uuid::Uuid,
-    ) -> Result<textsender_models::message::scheduling::ScheduledMessage, std::io::Error> {
+    ) -> Result<schedtxt_models::message::scheduling::ScheduledMessage, std::io::Error> {
         let client = reqwest::Client::new();
         let endpoint = format!("api/v1/schedule/message?id={scheduled_message_id}");
         let api_url = format!("{}/{endpoint}", self.app.api_url);
@@ -34,14 +34,14 @@ impl ScheduledMessage {
 
 async fn parse_response(
     response: &str,
-) -> Result<textsender_models::message::scheduling::ScheduledMessage, std::io::Error> {
+) -> Result<schedtxt_models::message::scheduling::ScheduledMessage, std::io::Error> {
     match serde_json::from_str::<serde_json::Value>(response) {
         Ok(j) => match j.get("data") {
             Some(serde_json::Value::Array(lrs)) => {
                 if lrs.is_empty() {
                     Err(std::io::Error::other("Error response is empty"))
                 } else {
-                    let ll: textsender_models::message::scheduling::ScheduledMessage =
+                    let ll: schedtxt_models::message::scheduling::ScheduledMessage =
                         match serde_json::from_value(lrs[0].clone()) {
                             Ok(lr) => lr,
                             Err(err) => {

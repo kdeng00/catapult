@@ -1,13 +1,13 @@
 pub struct Service {
     pub app: std::sync::Arc<crate::app::App>,
-    pub token: std::sync::Arc<textsender_models::token::Login>,
+    pub token: std::sync::Arc<schedtxt_models::token::Login>,
 }
 
 impl Service {
     pub async fn do_the_work(&mut self) {
         println!("Checking queue");
 
-        use textsender_models::message::scheduling::ScheduledMessage;
+        use schedtxt_models::message::scheduling::ScheduledMessage;
 
         let queue = super::queue::Queue {
             app: std::sync::Arc::clone(&self.app),
@@ -120,7 +120,7 @@ impl Service {
                     println!("Message scheduled");
                     // MER response
                     let result = swoosh::twilio::api::response_to_json(resp).await;
-                    let mer = textsender_models::message::event::MessageEventResponse {
+                    let mer = schedtxt_models::message::event::MessageEventResponse {
                         contact_id: contact.id.unwrap(),
                         scheduled_message_event_id: Some(event.id),
                         response: result,
@@ -151,7 +151,7 @@ impl Service {
 
     fn is_schedulable(
         &self,
-        queue_item: &textsender_models::message::scheduling::ScheduledMessage,
+        queue_item: &schedtxt_models::message::scheduling::ScheduledMessage,
     ) -> bool {
         match queue_item.scheduled {
             Some(date) => date > time::OffsetDateTime::now_utc(),

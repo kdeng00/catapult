@@ -1,13 +1,13 @@
 pub struct Event {
     pub app: std::sync::Arc<crate::app::App>,
-    pub token: std::sync::Arc<textsender_models::token::LoginResult>,
+    pub token: std::sync::Arc<schedtxt_models::token::LoginResult>,
 }
 
 impl Event {
     pub async fn get(
         &self,
         scheduled_message_id: &uuid::Uuid,
-    ) -> Result<Vec<textsender_models::message::scheduling::ScheduledMessageEvent>, std::io::Error>
+    ) -> Result<Vec<schedtxt_models::message::scheduling::ScheduledMessageEvent>, std::io::Error>
     {
         let client = reqwest::Client::new();
         let endpoint =
@@ -38,7 +38,7 @@ impl Event {
 
 async fn parse_response(
     response: &str,
-) -> Result<Vec<textsender_models::message::scheduling::ScheduledMessageEvent>, std::io::Error> {
+) -> Result<Vec<schedtxt_models::message::scheduling::ScheduledMessageEvent>, std::io::Error> {
     match serde_json::from_str::<serde_json::Value>(response) {
         Ok(j) => match j.get("data") {
             Some(serde_json::Value::Array(lrs)) => {
@@ -46,11 +46,11 @@ async fn parse_response(
                     Err(std::io::Error::other("Error response is empty"))
                 } else {
                     let mut events: Vec<
-                        textsender_models::message::scheduling::ScheduledMessageEvent,
+                        schedtxt_models::message::scheduling::ScheduledMessageEvent,
                     > = Vec::new();
 
                     for event in lrs.iter() {
-                        let ll: textsender_models::message::scheduling::ScheduledMessageEvent =
+                        let ll: schedtxt_models::message::scheduling::ScheduledMessageEvent =
                             match serde_json::from_value(event.clone()) {
                                 Ok(lr) => lr,
                                 Err(err) => {

@@ -3,7 +3,7 @@ pub struct Auth {
 }
 
 impl Auth {
-    pub async fn get_token(&self) -> Result<textsender_models::token::Login, std::io::Error> {
+    pub async fn get_token(&self) -> Result<schedtxt_models::token::Login, std::io::Error> {
         let client = reqwest::Client::new();
         let endpoint = String::from("api/v1/service/login");
         let api_url = format!("{}/{endpoint}", self.app.auth_url);
@@ -37,8 +37,8 @@ impl Auth {
 
     pub async fn get_refresh_token(
         &self,
-        login_result: &textsender_models::token::Login,
-    ) -> Result<textsender_models::token::Login, std::io::Error> {
+        login_result: &schedtxt_models::token::Login,
+    ) -> Result<schedtxt_models::token::Login, std::io::Error> {
         let client = reqwest::Client::new();
         let endpoint = String::from("api/v1/token/refresh");
         let api_url = format!("{}/{endpoint}", self.app.auth_url);
@@ -70,7 +70,7 @@ impl Auth {
 
 async fn parse_token_response(
     response: &str,
-) -> Result<textsender_models::token::LoginResult, std::io::Error> {
+) -> Result<schedtxt_models::token::LoginResult, std::io::Error> {
     match serde_json::from_str::<serde_json::Value>(response) {
         Ok(j) => {
             println!("Good");
@@ -85,7 +85,7 @@ async fn parse_token_response(
                         Err(std::io::Error::other("Error response is empty"))
                     } else {
                         let lr = lrs[0].clone();
-                        let ll: textsender_models::token::LoginResult =
+                        let ll: schedtxt_models::token::LoginResult =
                             match serde_json::from_value(lr) {
                                 Ok(lr) => lr,
                                 Err(err) => {
@@ -102,7 +102,7 @@ async fn parse_token_response(
     }
 }
 
-pub async fn has_token_expired(token: &textsender_models::token::LoginResult) -> bool {
+pub async fn has_token_expired(token: &schedtxt_models::token::LoginResult) -> bool {
     let now = time::OffsetDateTime::now_utc();
     let expire = match time::OffsetDateTime::from_unix_timestamp(token.expires_in) {
         Ok(res) => res,

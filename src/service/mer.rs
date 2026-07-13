@@ -1,13 +1,13 @@
 pub struct MessageEventResponse {
     pub app: std::sync::Arc<crate::app::App>,
-    pub token: std::sync::Arc<textsender_models::token::LoginResult>,
+    pub token: std::sync::Arc<schedtxt_models::token::LoginResult>,
 }
 
 impl MessageEventResponse {
     pub async fn record_message_event_response(
         &self,
-        mer: &textsender_models::message::event::MessageEventResponse,
-    ) -> Result<textsender_models::message::event::MessageEventResponse, std::io::Error> {
+        mer: &schedtxt_models::message::event::MessageEventResponse,
+    ) -> Result<schedtxt_models::message::event::MessageEventResponse, std::io::Error> {
         let client = reqwest::Client::new();
         let endpoint = String::from("api/v1/schedule/message/event/response/record");
         let api_url = format!("{}/{endpoint}", self.app.api_url);
@@ -27,7 +27,7 @@ impl MessageEventResponse {
             "response": mer.response,
             "user_id": mer.user_id,
             "sent": sent,
-            "status": textsender_models::message::event::MESSAGE_EVENT_RESPONSE_STATUS_SCHEDULED,
+            "status": schedtxt_models::message::event::MESSAGE_EVENT_RESPONSE_STATUS_SCHEDULED,
             "contact_id": mer.contact_id,
             "message_id": mer.message_id
         });
@@ -79,7 +79,7 @@ impl MessageEventResponse {
 
 async fn parse_response(
     response: &str,
-) -> Result<textsender_models::message::event::MessageEventResponse, std::io::Error> {
+) -> Result<schedtxt_models::message::event::MessageEventResponse, std::io::Error> {
     match serde_json::from_str::<serde_json::Value>(response) {
         Ok(j) => {
             println!("Good");
@@ -94,7 +94,7 @@ async fn parse_response(
                         Err(std::io::Error::other("Error response is empty"))
                     } else {
                         let lr = lrs[0].clone();
-                        let ll: textsender_models::message::event::MessageEventResponse =
+                        let ll: schedtxt_models::message::event::MessageEventResponse =
                             match serde_json::from_value(lr) {
                                 Ok(lr) => lr,
                                 Err(err) => {

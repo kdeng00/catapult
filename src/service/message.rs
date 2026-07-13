@@ -1,13 +1,13 @@
 pub struct Message {
     pub app: std::sync::Arc<crate::app::App>,
-    pub token: std::sync::Arc<textsender_models::token::LoginResult>,
+    pub token: std::sync::Arc<schedtxt_models::token::LoginResult>,
 }
 
 impl Message {
     pub async fn get(
         &self,
         message_id: &uuid::Uuid,
-    ) -> Result<Vec<textsender_models::message::Message>, std::io::Error> {
+    ) -> Result<Vec<schedtxt_models::message::Message>, std::io::Error> {
         let client = reqwest::Client::new();
         let endpoint = format!("api/v1/message?id={message_id}");
         let api_url = format!("{}/{endpoint}", self.app.api_url);
@@ -34,17 +34,17 @@ impl Message {
 
 async fn parse_response(
     response: &str,
-) -> Result<Vec<textsender_models::message::Message>, std::io::Error> {
+) -> Result<Vec<schedtxt_models::message::Message>, std::io::Error> {
     match serde_json::from_str::<serde_json::Value>(response) {
         Ok(j) => match j.get("data") {
             Some(serde_json::Value::Array(lrs)) => {
                 if lrs.is_empty() {
                     Err(std::io::Error::other("Error response is empty"))
                 } else {
-                    let mut events: Vec<textsender_models::message::Message> = Vec::new();
+                    let mut events: Vec<schedtxt_models::message::Message> = Vec::new();
 
                     for event in lrs.iter() {
-                        let ll: textsender_models::message::Message =
+                        let ll: schedtxt_models::message::Message =
                             match serde_json::from_value(event.clone()) {
                                 Ok(lr) => lr,
                                 Err(err) => {

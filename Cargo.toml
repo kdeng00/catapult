@@ -2,6 +2,8 @@
 name = "catapult"
 version = "0.3.5"
 rust-version = "1.97"
+license = "MIT"
+description = "Service to carry out text message scheduling"
 edition = "2024"
 
 [dependencies]

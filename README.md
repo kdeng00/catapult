@@ -1,4 +1,8 @@
-# Getting started
+# catapult
+A service that manages scheduling text messages.
+
+
+## Getting started
 Docker isn't required, but it is the quickest way to get started.
 
 Copy over the `.env.docker.sample` to `.env`. From that point, make edits to the

@@ -1,9 +1,7 @@
-FROM rust:1.97 as builder
+FROM rust:1.99.1 as builder
 
-# Set the working directory inside the container
 WORKDIR /usr/src/app
 
-# Install build dependencies if needed (e.g., git for cloning)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     pkg-config libssl3 \
     ca-certificates \
@@ -21,7 +19,6 @@ RUN --mount=type=ssh mkdir src && \
     rm -rf src target/release/deps/catapult*
 
 COPY src ./src
-# If you have other directories like `templates` or `static`, copy them too
 COPY .env ./.env
 
 RUN --mount=type=ssh \
@@ -29,16 +26,12 @@ RUN --mount=type=ssh \
 
 FROM debian:trixie-slim
 
-# Install runtime dependencies if needed (e.g., SSL certificates)
 RUN apt-get update && apt-get install -y ca-certificates libssl-dev libssl3 && rm -rf /var/lib/apt/lists/*
 
-# Set the working directory
 WORKDIR /usr/local/bin
 
 COPY --from=builder /usr/src/app/target/release/catapult .
 
 COPY --from=builder /usr/src/app/.env .
 
-# Set the command to run your application
-# Ensure this matches the binary name copied above
 CMD ["./catapult"]

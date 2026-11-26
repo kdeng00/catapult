@@ -68,7 +68,7 @@ impl Service {
         };
 
         let events = events.unwrap_or_default();
-        let mut sendmsg = swoosh::SendMsg::default();
+        let mut sendmsg = swoosh::send_message::SendMsg::default();
         sendmsg.load_config(
             &self.app.twilio_config.auth_token,
             &self.app.twilio_config.phone_number,
